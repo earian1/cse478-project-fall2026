@@ -16,7 +16,13 @@ p{max-width:68ch}
 .warn{background:#fff3c4;border:1px solid #d9b800;padding:8px 12px;font:14px sans-serif;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 svg{max-width:100%;height:auto;background:#fff;border:1px solid #ddd}
-#court{background:var(--wood);max-width:500px;flex:1 1 360px}
+#court,#chart{background:var(--wood);width:100%;max-width:500px}
+.flow{display:flex;gap:10px;align-items:center;justify-content:center}
+.flow figure{flex:1 1 340px;margin:0;min-width:0}
+figcaption{font:600 14px sans-serif;margin-bottom:6px}
+.arrow{flex:0 0 90px;text-align:center;font:13px sans-serif;color:var(--mute)}
+.arrow svg{width:80px;border:0;background:none}
+@media(max-width:860px){.flow{flex-direction:column}.arrow svg{transform:rotate(90deg)}}
 .panel{flex:1 1 360px;font:14px sans-serif}
 button{font:14px sans-serif;padding:6px 12px;margin:3px;border:1px solid #444;background:#fff;cursor:pointer;border-radius:3px}
 button:hover{background:#eee} button:focus-visible{outline:3px solid #2a6df4}
@@ -28,22 +34,34 @@ button.on{color:#fff;border-color:transparent}
 <body>
 <header>
   <h1>Who is the most complete offensive engine in the league?</h1>
-  <p>Curry shoots threes better, Gilgeous-Alexander gets to the line more efficiently, and Jokić rebounds more. Luka Dončić is the only one of the group who is near the top in <em>every</em> category. Test it yourself: drag a shooter around the court and let the season averages play out.</p>
-  <div class="warn" id="warn"><b>Placeholder data.</b> The numbers in the <code>DATA</code> array are NOT real. Replace them with the 2025-26 values from Basketball Reference (per-game table) before submitting.</div>
+  <p>Six of the league's top players, six different ways to score. Each leads at something, so the real question is who does the most things well at once. Test the case for Luka Dončić yourself: drag a shooter around the court and let the season averages play out.</p>
+  <p class="small">Data: Basketball Reference 2026-27 per-game averages, pulled Nov 30, 2026 (early season, about 18-20 games each).</p>
 </header>
 
 <section>
   <h2>1. The court: take a shot</h2>
-  <p>Pick a shooter, drag the marker, and shoot. Where you stand decides which season percentage applies: inside the arc uses 2P%, outside it 3P%, and on the free-throw line FT%. Players are shown as ✓ (made) and ✗ (missed) in their own color.</p>
+  <p>Pick a shooter, drag the marker, and shoot. Where you stand decides which season percentage applies: inside the arc uses 2P%, outside it 3P%, and on the free-throw line FT%. Every shot is then plotted on the shot chart as ✓ (made) or ✗ (missed) in the player's team color.</p>
   <div id="players"></div>
-  <div class="row">
-    <svg id="court" role="img" aria-label="Half court with draggable shooter and shot results"></svg>
-    <div class="panel">
-      <div id="readout"></div>
-      <button id="s1">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
-      <button id="sall">Everyone shoots ×10</button><button id="reset">Reset</button>
-      <p class="small">Note: 2P% is a season average and does not change with distance inside the arc.</p>
+  <div class="flow">
+    <figure>
+      <figcaption>Shooting court: drag the shooter</figcaption>
+      <svg id="court" role="img" aria-label="Half court with draggable shooter"></svg>
+      <div class="panel">
+        <div id="readout"></div>
+        <button id="s1">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
+        <button id="sall">Everyone shoots ×10</button><button id="reset">Reset</button>
+        <p class="small">2P% is a season average and does not change with distance inside the arc.</p>
+      </div>
+    </figure>
+    <div class="arrow" aria-hidden="true">
+      <svg viewBox="0 0 90 60"><path d="M5 30H72M54 12L78 30L54 48" fill="none" stroke="#5a3b1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>shots land here</span>
     </div>
+    <figure>
+      <figcaption>Shot chart: where the shots went</figcaption>
+      <svg id="chart" role="img" aria-label="Shot chart with made and missed shots"></svg>
+      <label class="small"><input type="checkbox" id="only"> Only show the selected player</label>
+    </figure>
   </div>
 </section>
 
@@ -68,20 +86,22 @@ button.on{color:#fff;border-color:transparent}
 
 <section>
   <h2>5. The complete profile</h2>
-  <p>Each line is a player across six measures. No one wins every axis, but Luka stays near the top on all of them. Hover a line to highlight it.</p>
+  <p>Each line is a player across six measures. Look for the line that stays near the top on every axis, not just one. Hover a line to highlight it.</p>
   <svg id="pc" viewBox="0 0 900 340" width="900"></svg>
-  <p class="small">Source: Basketball Reference, 2025-26 per-game stats (https://www.basketball-reference.com/leagues/NBA_2026_per_game.html). Simulation uses season averages, not shot-by-shot probabilities.</p>
+  <p class="small">Source: Basketball Reference, 2026-27 per-game stats (https://www.basketball-reference.com/leagues/NBA_2027_per_game.html). Simulation uses season averages, not shot-by-shot probabilities.</p>
 </section>
 
 <script>
-/* ---------- DATA (PLACEHOLDER: replace with real values) ----------
+/* ---------- DATA: Basketball Reference 2026-27 per-game, as of Nov 30, 2026 ----------
    a2/a3/aft = 2PA, 3PA, FTA per game; p2/p3/ft = 2P%, 3P%, FT% (fractions); reb, ast = per game */
 const DATA=[
- {n:"Luka Dončić",c:"#4e79a7",a2:12,p2:.56,a3:9.5,p3:.37,aft:9.5,ft:.78,reb:8,ast:8.5},
- {n:"Shai Gilgeous-Alexander",c:"#f28e2b",a2:15,p2:.60,a3:5,p3:.37,aft:9,ft:.88,reb:4.5,ast:6.5},
- {n:"Stephen Curry",c:"#59a14f",a2:7,p2:.55,a3:11,p3:.40,aft:5,ft:.93,reb:4.5,ast:5.5},
- {n:"Anthony Edwards",c:"#e15759",a2:11,p2:.55,a3:9,p3:.38,aft:6.5,ft:.83,reb:5.5,ast:4.5},
- {n:"Nikola Jokić",c:"#b07aa1",a2:15,p2:.62,a3:4.5,p3:.40,aft:6.5,ft:.83,reb:12.5,ast:10}
+ /* c = primary team color; t = current team */
+ {n:"Luka Dončić",t:"LAL",c:"#552583",a2:12.3,p2:.572,a3:13.1,p3:.356,aft:9.6,ft:.866,reb:6.6,ast:7.6},
+ {n:"Shai Gilgeous-Alexander",t:"OKC",c:"#007AC1",a2:17.4,p2:.521,a3:6.6,p3:.373,aft:7.9,ft:.815,reb:3.8,ast:4.8},
+ {n:"Victor Wembanyama",t:"SAS",c:"#2e3238",a2:15.1,p2:.631,a3:6.5,p3:.315,aft:7.5,ft:.765,reb:12.6,ast:3.1},
+ {n:"Giannis Antetokounmpo",t:"MIA",c:"#98002E",a2:16.2,p2:.646,a3:2.1,p3:.211,aft:9.5,ft:.661,reb:13.1,ast:5.2},
+ {n:"Nikola Jokić",t:"DEN",c:"#E0A800",a2:13.7,p2:.587,a3:4.1,p3:.315,aft:4.7,ft:.894,reb:10.7,ast:9.0},
+ {n:"Jayson Tatum",t:"BOS",c:"#007A33",a2:11.7,p2:.502,a3:8.3,p3:.327,aft:7.9,ft:.846,reb:6.9,ast:6.7}
 ];
 /* To load a CSV instead: d3.csv("data/players.csv", d3.autoType).then(init) */
 
@@ -94,7 +114,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const zone=(x,y)=>Math.hypot(x,y-19)<1.3?'ft':((Math.abs(x)>=22||Math.hypot(x,y-5.25)>=23.75)?'3':'2');
 
 /* ---------- player buttons ---------- */
-const pb=d3.select('#players').selectAll('button').data(D).join('button').text(d=>d.n)
+const pb=d3.select('#players').selectAll('button').data(D).join('button').text(d=>`${d.n} (${d.t})`)
   .on('click',(e,d)=>{st.sel=d.i;updateAll();});
 
 /* ---------- 1. COURT (innovative view) ---------- */
@@ -110,7 +130,11 @@ g.append('circle').attr('cx',px(0)).attr('cy',py(5.25)).attr('r',7.5);          
 g.append('path').attr('d',ln([[-3,4],[3,4]]));                                                  // backboard
 const arc=d3.range(-22,22.01,.5).map(x=>[x,5.25+Math.sqrt(23.75**2-x*x)]);
 g.append('path').attr('d',ln([[-22,0],[-22,arc[0][1]],...arc,[22,arc[arc.length-1][1]],[22,0]]));  // 3pt line
-const shotsG=svg.append('g');
+const chart=d3.select('#chart').attr('viewBox',`0 0 ${W} ${H}`);
+chart.node().appendChild(g.node().cloneNode(true));   // same court lines, no shooter
+const shotsG=chart.append('g');
+let onlySel=false;
+d3.select('#only').on('change',e=>{onlySel=e.target.checked;drawShots();});
 const mk=svg.append('g').style('cursor','grab').attr('tabindex',0).attr('aria-label','Draggable shooter')
   .call(d3.drag().on('drag',e=>{st.x=clamp(e.x/S-25,-24.5,24.5);st.y=clamp(e.y/S,1,46);moveMk();}));
 mk.append('circle').attr('r',20).attr('fill','transparent');
@@ -124,11 +148,36 @@ function moveMk(){mk.attr('transform',`translate(${px(st.x)},${py(st.y)})`);
 
 function shoot(i,animate){
   const x=st.x,y=st.y,t=zone(x,y),p=D[i][KEY[t]];
-  const rec={i,x,y,t,made:Math.random()<p,p,jx:(Math.random()-.5)*30,jy:(Math.random()-.5)*30};
+  const rec={i,x,y,t,made:Math.random()<p,p,jx:(Math.random()-.5)*20,jy:(Math.random()-.5)*20};
   if(!animate){sh.push(rec);return;}
-  svg.append('circle').attr('r',5).attr('fill','#e8590c').attr('stroke','#222').attr('cx',px(x)).attr('cy',py(y))
-    .transition().duration(600).ease(d3.easeCubicOut).attr('cx',px(0)).attr('cy',py(5.25))
-    .on('end',function(){d3.select(this).remove();sh.push(rec);updateAll();});
+  const x0=px(x),y0=py(y),x1=px(0),y1=py(5.25),hgt=40+Math.hypot(x1-x0,y1-y0)*.25;
+  const ball=svg.append('circle').attr('fill','#e8590c').attr('stroke','#222').attr('stroke-width',1.5)
+    .attr('r',6).attr('transform',`translate(${x0},${y0})`);
+  ball.transition().duration(750).ease(d3.easeLinear)
+    .attrTween('transform',()=>u=>`translate(${x0+(x1-x0)*u},${y0+(y1-y0)*u-4*hgt*u*(1-u)})`)
+    .attrTween('r',()=>u=>6+5*Math.sin(Math.PI*u))
+    .on('end',()=>{sh.push(rec);updateAll();rec.made?swish(ball,D[i].c,rec):rimOut(ball);});
+}
+function swish(ball,col,rec){
+  const rx=px(0),ry=py(5.25);
+  ball.transition().duration(350).ease(d3.easeQuadIn).attr('transform',`translate(${rx},${ry+28})`).attr('r',5).style('opacity',0).remove();
+  svg.append('circle').attr('cx',rx).attr('cy',ry).attr('r',8).attr('fill','none').attr('stroke',col).attr('stroke-width',5)
+    .transition().duration(650).attr('r',40).attr('stroke-width',1).style('opacity',0).remove();
+  svg.append('text').attr('x',rx).attr('y',ry-14).attr('text-anchor','middle').attr('font-size',24).attr('font-weight',800)
+    .attr('font-family','sans-serif').attr('fill','#fff').attr('stroke',col).attr('stroke-width',2).attr('paint-order','stroke')
+    .text('+'+({'3':3,'2':2,'ft':1}[rec.t]))
+    .transition().duration(950).attr('y',ry-55).style('opacity',0).remove();
+}
+function rimOut(ball){
+  const rx=px(0),ry=py(5.25),dir=Math.random()<.5?-1:1,bx=rx+dir*(35+Math.random()*40),by=ry+30+Math.random()*50;
+  svg.append('circle').attr('cx',rx).attr('cy',ry).attr('r',8).attr('fill','none').attr('stroke','#c92a2a').attr('stroke-width',4)
+    .transition().duration(300).attr('r',14).style('opacity',0).remove();
+  svg.append('text').attr('x',rx).attr('y',ry-14).attr('text-anchor','middle').attr('font-size',16).attr('font-weight',700)
+    .attr('font-family','sans-serif').attr('fill','#c92a2a').attr('stroke','#fff').attr('stroke-width',2).attr('paint-order','stroke')
+    .text('Miss').transition().duration(800).attr('y',ry-40).style('opacity',0).remove();
+  ball.transition().duration(650).ease(d3.easeLinear)
+    .attrTween('transform',()=>u=>`translate(${rx+(bx-rx)*u},${ry+(by-ry)*u-4*45*u*(1-u)})`)
+    .transition().duration(250).style('opacity',0).remove();
 }
 const burst=(n,all)=>{(all?D.map(d=>d.i):[st.sel]).forEach(i=>d3.range(n).forEach(()=>shoot(i,false)));updateAll();};
 d3.select('#s1').on('click',()=>shoot(st.sel,true));
@@ -138,7 +187,7 @@ d3.select('#sall').on('click',()=>burst(10,true));
 d3.select('#reset').on('click',()=>{sh=[];st.tm=null;updateAll();});
 
 function drawShots(){
-  shotsG.selectAll('text').data(sh).join('text')
+  shotsG.selectAll('text').data(sh.filter(d=>!onlySel||d.i===st.sel)).join('text')
     .attr('x',d=>px(d.x)+d.jx).attr('y',d=>py(d.y)+d.jy+5).attr('text-anchor','middle')
     .attr('font-size',15).attr('font-weight',700).attr('fill',d=>D[d.i].c).attr('stroke','#fff').attr('stroke-width',.5)
     .attr('paint-order','stroke').text(d=>d.made?'✓':'✗');
@@ -159,7 +208,7 @@ leaves.append('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d
 leaves.append('text').attr('x',d=>d.x0+5).attr('y',d=>d.y0+16).attr('font-size',12).attr('fill','#111')
   .attr('font-family','sans-serif').text(d=>`${LAB[d.data.t]} ${d3.format('.1f')(d.value)}`);
 function drawTM(){
-  leaves.select('rect').attr('stroke',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?'#000':'#fff')
+  leaves.select('rect').attr('stroke',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?'#e8590c':'#fff')
     .attr('stroke-width',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?3:1);
   if(!st.tm){d3.select('#detail').text('Click a rectangle to compare season and simulated percentages.');return;}
   const {i,t}=st.tm,s=sh.filter(d=>d.i===i&&d.t===t),m=s.filter(d=>d.made).length;
@@ -220,7 +269,8 @@ function drawPC(){const act=st.hover??st.sel;
 
 /* ---------- master update ---------- */
 function updateAll(){
-  pb.classed('on',d=>d.i===st.sel).style('background',d=>d.i===st.sel?d.c:null);
+  pb.classed('on',d=>d.i===st.sel).style('border',d=>`2px solid ${d.c}`)
+    .style('background',d=>d.i===st.sel?d.c:'#fff').style('color',d=>d.i!==st.sel?'#111':(d3.hsl(d.c).l>.5?'#111':'#fff'));
   mkHead.attr('fill',D[st.sel].c);mkBody.attr('fill',D[st.sel].c);
   moveMk();drawShots();drawTM();drawBars();drawLine();drawPC();
 }
