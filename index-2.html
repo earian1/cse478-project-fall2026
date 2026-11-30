@@ -4,25 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luka Dončić: The Complete Offensive Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
-:root{--ink:#1d1b1a;--paper:#f6f2ec;--wood:#d9a566;--line:#5a3b1e;--mute:#7a726b}
+:root{--ink:#14181f;--bg:#eceff4;--accent:#ff6a1a;--navy:#0e1626;--mute:#6b7280}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
-header,section{max-width:1000px;margin:0 auto;padding:40px 20px}
-h1{font-size:2.6rem;line-height:1.1;margin:0 0 12px}
-h2{font-size:1.6rem;margin:0 0 6px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05;margin:0 0 8px}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700}
+h2{font-size:2rem;font-weight:700}
 p{max-width:68ch}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{background:radial-gradient(circle at 85% 15%,#2c3d68 0,transparent 45%),var(--navy);color:#fff;padding:72px 20px 56px}
+.hero .lede{font-size:1.15rem;color:#c9d2e3}
+.small2{margin:28px 0 8px;color:#9fb0d0;font-weight:500}
+#kpis{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+#kpis div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 18px;color:#c9d2e3;font-size:14px}
+#kpis b{display:block;font:700 2.4rem/1.1 'Barlow Condensed',sans-serif;color:#ffb27a}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.cta:hover{filter:brightness(1.1)}.cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.src{color:#8e9ab3;font-size:13px;margin-top:24px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+#bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dde2ea;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+.brand{font:700 1.2rem 'Barlow Condensed',sans-serif}
+section{max-width:1000px;margin:28px auto;padding:28px;background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(20,24,31,.08)}
+section[id]{scroll-margin-top:70px}
+#tip{position:fixed;pointer-events:none;background:#111;color:#fff;font:13px/1.4 'DM Sans',sans-serif;padding:8px 10px;border-radius:8px;opacity:0;z-index:99;transition:opacity .12s}
+.pulse{pointer-events:none;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{r:12;opacity:.9}100%{r:28;opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+#score{font:700 14px 'DM Sans',sans-serif;background:var(--navy);color:#fff;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .warn{background:#fff3c4;border:1px solid #d9b800;padding:8px 12px;font:14px sans-serif;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-svg{max-width:100%;height:auto;background:#fff;border:1px solid #ddd}
-#court,#chart{background:var(--wood);width:100%;max-width:500px}
-.flow{display:flex;gap:10px;align-items:center;justify-content:center}
-.flow figure{flex:1 1 340px;margin:0;min-width:0}
-figcaption{font:600 14px sans-serif;margin-bottom:6px}
-.arrow{flex:0 0 90px;text-align:center;font:13px sans-serif;color:var(--mute)}
-.arrow svg{width:80px;border:0;background:none}
-@media(max-width:860px){.flow{flex-direction:column}.arrow svg{transform:rotate(90deg)}}
+svg{display:block;max-width:100%;height:auto}
+#tm,#pc{width:100%;max-width:900px}
+#line{width:100%;max-width:720px}
+#bars{width:100%;max-width:520px}
+#players{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#players button{margin:0;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;transition:background .15s}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;margin-top:18px;background:#f3f5f9;border-radius:14px;padding:12px 16px}
+.controls #readout{margin:0;min-height:0;flex:1 1 260px;text-align:left}
+.controls button{margin:3px 3px}
+#court,#chart{width:100%;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.flow{display:grid;grid-template-columns:1fr 90px 1fr;grid-template-rows:auto auto;gap:8px 10px}
+.flow figure{display:contents}
+figcaption{font:700 15px 'DM Sans',sans-serif}
+.flow figure:nth-of-type(1) figcaption{grid-area:1/1}
+#court{grid-area:2/1}
+.arrow{grid-area:2/2;align-self:center;text-align:center;font:13px sans-serif;color:var(--mute)}
+.arrow svg{width:80px;margin:0 auto}
+.arrow path{stroke:var(--accent)}
+.flow figure:nth-of-type(2) figcaption{grid-area:1/3}
+#chart{grid-area:2/3}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{grid-area:3/1;padding:6px 0}.arrow svg{transform:rotate(90deg)}.flow figure:nth-of-type(2) figcaption{grid-area:4/1}#chart{grid-area:5/1}}
 .panel{flex:1 1 360px;font:14px sans-serif}
 button{font:14px sans-serif;padding:6px 12px;margin:3px;border:1px solid #444;background:#fff;cursor:pointer;border-radius:3px}
 button:hover{background:#eee} button:focus-visible{outline:3px solid #2a6df4}
@@ -32,26 +68,24 @@ button.on{color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
-<header>
+<div id="progress"></div>
+<header class="hero"><div class="wrap">
   <h1>Who is the most complete offensive engine in the league?</h1>
-  <p>Six of the league's top players, six different ways to score. Each leads at something, so the real question is who does the most things well at once. Test the case for Luka Dončić yourself: drag a shooter around the court and let the season averages play out.</p>
-  <p class="small">Data: Basketball Reference 2026-27 per-game averages, pulled Nov 30, 2026 (early season, about 18-20 games each).</p>
-</header>
+  <p class="lede">Six of the league's top scorers, six different ways to score. Each leads at something, so the real question is who does the most things well at once. Test the case for Luka Dončić yourself: pick a player, take shots from anywhere on the court, and watch every chart react.</p>
+  <p class="small2">Luka Dončić, per game this season</p>
+  <div id="kpis"></div>
+  <a class="cta" href="#play">Start the experiment</a>
+  <p class="src">Data: Basketball Reference 2026-27 per-game averages, pulled Nov 30, 2026 (early season, about 18-20 games each).</p>
+</div></header>
+<nav id="bar" aria-label="Choose a player"><b class="brand">Shooter</b><div id="players"></div></nav>
 
-<section>
+<section id="play">
   <h2>1. The court: take a shot</h2>
   <p>Pick a shooter, drag the marker, and shoot. Where you stand decides which season percentage applies: inside the arc uses 2P%, outside it 3P%, and on the free-throw line FT%. Every shot is then plotted on the shot chart as ✓ (made) or ✗ (missed) in the player's team color.</p>
-  <div id="players"></div>
   <div class="flow">
     <figure>
       <figcaption>Shooting court: drag the shooter</figcaption>
       <svg id="court" role="img" aria-label="Half court with draggable shooter"></svg>
-      <div class="panel">
-        <div id="readout"></div>
-        <button id="s1">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
-        <button id="sall">Everyone shoots ×10</button><button id="reset">Reset</button>
-        <p class="small">2P% is a season average and does not change with distance inside the arc.</p>
-      </div>
     </figure>
     <div class="arrow" aria-hidden="true">
       <svg viewBox="0 0 90 60"><path d="M5 30H72M54 12L78 30L54 48" fill="none" stroke="#5a3b1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -60,9 +94,18 @@ button.on{color:#fff;border-color:transparent}
     <figure>
       <figcaption>Shot chart: where the shots went</figcaption>
       <svg id="chart" role="img" aria-label="Shot chart with made and missed shots"></svg>
-      <label class="small"><input type="checkbox" id="only"> Only show the selected player</label>
     </figure>
   </div>
+  <div class="controls">
+    <div id="readout"></div>
+    <div id="score"></div>
+    <div>
+      <button id="s1">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
+      <button id="sall">Everyone shoots ×10</button><button id="reset">Reset</button>
+    </div>
+    <label class="small"><input type="checkbox" id="only"> Only show the selected player on the chart</label>
+  </div>
+  <p class="small">2P% is a season average and does not change with distance inside the arc.</p>
 </section>
 
 <section>
@@ -121,13 +164,20 @@ const pb=d3.select('#players').selectAll('button').data(D).join('button').text(d
 const S=10,W=500,H=470,px=x=>(x+25)*S,py=y=>y*S;
 const svg=d3.select('#court').attr('viewBox',`0 0 ${W} ${H}`);
 const ln=(pts)=>d3.line().x(d=>px(d[0])).y(d=>py(d[1]))(pts);
-const g=svg.append('g').attr('fill','none').attr('stroke',"#5a3b1e").attr('stroke-width',2);
-g.append('rect').attr('x',px(-25)).attr('y',0).attr('width',500).attr('height',H-1);
-g.append('rect').attr('x',px(-8)).attr('y',0).attr('width',160).attr('height',190);           // paint
-g.append('circle').attr('cx',px(0)).attr('cy',py(19)).attr('r',60);                            // FT circle
-g.append('circle').attr('cx',px(0)).attr('cy',py(5.25)).attr('r',40).attr('stroke-dasharray','4 4'); // restricted area
-g.append('circle').attr('cx',px(0)).attr('cy',py(5.25)).attr('r',7.5);                         // rim
-g.append('path').attr('d',ln([[-3,4],[3,4]]));                                                  // backboard
+svg.append('defs').append('pattern').attr('id','wood').attr('width',50).attr('height',24).attr('patternUnits','userSpaceOnUse')
+  .html('<rect width="50" height="24" fill="#dcaa6e"/><rect width="25" height="24" fill="#d3a062"/><path d="M0 0V24M25 0V24" stroke="#a9763d" stroke-opacity=".45"/><path d="M10 0V12M35 12V24" stroke="#a9763d" stroke-opacity=".2"/>');
+const g=svg.append('g').attr('fill','none').attr('stroke','rgba(255,255,255,.92)').attr('stroke-width',2.5).attr('stroke-linecap','round');
+g.append('rect').attr('width',W).attr('height',H).attr('fill','url(#wood)').attr('stroke','none');
+g.append('rect').attr('x',px(-8)).attr('y',0).attr('width',160).attr('height',190).attr('fill','#b5452f').attr('fill-opacity',.78);
+g.append('rect').attr('x',2).attr('y',2).attr('width',W-4).attr('height',H-4);
+g.append('path').attr('d',`M${px(-6)},${py(19)}A60,60 0 0 0 ${px(6)},${py(19)}`);
+g.append('path').attr('d',`M${px(-6)},${py(19)}A60,60 0 0 1 ${px(6)},${py(19)}`).attr('stroke-dasharray','6 6');
+g.append('path').attr('d',`M${px(-4)},${py(5.25)}A40,40 0 0 0 ${px(4)},${py(5.25)}`);
+g.append('path').attr('d',`M${px(-6)},${py(47)}A60,60 0 0 1 ${px(6)},${py(47)}`);
+[7,11,14,17].forEach(y=>{g.append('path').attr('d',ln([[-8,y],[-9.5,y]]));g.append('path').attr('d',ln([[8,y],[9.5,y]]));});
+g.append('path').attr('d',ln([[-3,4],[3,4]])).attr('stroke-width',4);
+g.append('path').attr('d',ln([[0,4],[0,4.5]]));
+g.append('circle').attr('cx',px(0)).attr('cy',py(5.25)).attr('r',7.5).attr('stroke','#ff6a1a').attr('stroke-width',3.5);
 const arc=d3.range(-22,22.01,.5).map(x=>[x,5.25+Math.sqrt(23.75**2-x*x)]);
 g.append('path').attr('d',ln([[-22,0],[-22,arc[0][1]],...arc,[22,arc[arc.length-1][1]],[22,0]]));  // 3pt line
 const chart=d3.select('#chart').attr('viewBox',`0 0 ${W} ${H}`);
@@ -136,16 +186,20 @@ const shotsG=chart.append('g');
 let onlySel=false;
 d3.select('#only').on('change',e=>{onlySel=e.target.checked;drawShots();});
 const mk=svg.append('g').style('cursor','grab').attr('tabindex',0).attr('aria-label','Draggable shooter')
-  .call(d3.drag().on('drag',e=>{st.x=clamp(e.x/S-25,-24.5,24.5);st.y=clamp(e.y/S,1,46);moveMk();}));
+  .call(d3.drag().on('drag',e=>{st.x=clamp(e.x/S-25,-24.5,24.5);st.y=clamp(e.y/S,1,46);d3.select('.hint').remove();moveMk();}));
 mk.append('circle').attr('r',20).attr('fill','transparent');
 const mkHead=mk.append('circle').attr('r',7).attr('cy',-9).attr('stroke','#fff').attr('stroke-width',1.5);
 const mkBody=mk.append('path').attr('d','M-9 10 Q0 -9 9 10Z').attr('stroke','#fff').attr('stroke-width',1.5);
+mk.insert('circle','circle').attr('class','pulse').attr('r',14).attr('fill','none').attr('stroke','#fff').attr('stroke-width',2);
+mk.append('text').attr('class','hint').attr('y',32).attr('text-anchor','middle').attr('font-size',13).attr('font-weight',700)
+  .attr('font-family','sans-serif').attr('fill','#fff').attr('stroke','#000').attr('stroke-width',3).attr('paint-order','stroke').text('drag me');
 mk.on('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(d){st.x=clamp(st.x+d[0],-24.5,24.5);st.y=clamp(st.y+d[1],1,46);moveMk();e.preventDefault();}});
 function moveMk(){mk.attr('transform',`translate(${px(st.x)},${py(st.y)})`);
   const z=zone(st.x,st.y),p=D[st.sel];
   d3.select('#readout').html(`<b style="color:${p.c}">${p.n}</b> is standing in a <b>${LAB[z]}</b> spot.<br>Chance to make it: <b>${f1(p[KEY[z]])}</b> (season ${LAB[z]}%)`);}
 
+svg.on('click',e=>{const [mx,my]=d3.pointer(e,svg.node());st.x=clamp(mx/S-25,-24.5,24.5);st.y=clamp(my/S,1,46);d3.select('.hint').remove();moveMk();});
 function shoot(i,animate){
   const x=st.x,y=st.y,t=zone(x,y),p=D[i][KEY[t]];
   const rec={i,x,y,t,made:Math.random()<p,p,jx:(Math.random()-.5)*20,jy:(Math.random()-.5)*20};
@@ -198,15 +252,27 @@ const tmSvg=d3.select('#tm');
 const root=d3.hierarchy({children:D.map(p=>({i:p.i,children:['3','2','ft'].map(t=>({i:p.i,t,v:p[PTSK[t]]}))}))})
   .sum(d=>d.v||0).sort((a,b)=>b.value-a.value);
 d3.treemap().size([900,340]).paddingInner(2).paddingTop(d=>d.depth===1?18:0)(root);
-tmSvg.selectAll('text.pl').data(root.children).join('text').attr('class','pl').attr('x',d=>d.x0+3).attr('y',d=>d.y0+13)
-  .attr('font',"bold 12px sans-serif").attr('font-size',12).attr('font-weight',700)
-  .text(d=>`${D[d.data.i].n} — ${d3.format('.1f')(D[d.data.i].pts)} pts`);
+const hdr=tmSvg.selectAll('g.hd').data(root.children).join('g').attr('class','hd');
+hdr.append('clipPath').attr('id',d=>'hc'+d.data.i).append('rect')
+  .attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',18);
+hdr.append('text').attr('clip-path',d=>`url(#hc${d.data.i})`).attr('x',d=>d.x0+4).attr('y',d=>d.y0+13)
+  .attr('font-family','sans-serif').attr('font-size',12).attr('font-weight',700).attr('fill','#222')
+  .text(d=>`${D[d.data.i].n.split(' ').pop()} · ${d3.format('.1f')(D[d.data.i].pts)} pts`);
+const tip=d3.select('body').append('div').attr('id','tip');
+const showTip=(e,d)=>{const p=D[d.data.i],t=d.data.t,att={'3':p.a3,'2':p.a2,'ft':p.aft}[t];
+  tip.style('opacity',1).style('left',(e.clientX+14)+'px').style('top',(e.clientY+14)+'px')
+    .html(`<b>${p.n}</b><br>${LAB[t]}: ${d3.format('.1f')(d.value)} pts per game<br>${f1(p[KEY[t]])} on ${att} attempts per game`);};
+const hideTip=()=>tip.style('opacity',0);
 const leaves=tmSvg.selectAll('g.lf').data(root.leaves()).join('g').attr('class','lf').style('cursor','pointer')
-  .on('click',(e,d)=>{st.tm={i:d.data.i,t:d.data.t};st.sel=d.data.i;updateAll();});
+  .on('click',(e,d)=>{st.tm={i:d.data.i,t:d.data.t};st.sel=d.data.i;updateAll();})
+  .on('mousemove',showTip).on('mouseleave',hideTip);
 leaves.append('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',d=>d.y1-d.y0)
   .attr('fill',d=>D[d.data.i].c).attr('fill-opacity',d=>({'3':1,'2':.72,'ft':.45}[d.data.t]));
-leaves.append('text').attr('x',d=>d.x0+5).attr('y',d=>d.y0+16).attr('font-size',12).attr('fill','#111')
-  .attr('font-family','sans-serif').text(d=>`${LAB[d.data.t]} ${d3.format('.1f')(d.value)}`);
+const OP={'3':1,'2':.72,'ft':.45};
+const fg=d=>d3.hsl(d3.interpolateRgb('#fff',D[d.data.i].c)(OP[d.data.t])).l>.58?'#111':'#fff';
+leaves.filter(d=>d.x1-d.x0>40&&d.y1-d.y0>16).append('text').attr('x',d=>d.x0+6).attr('y',d=>d.y0+Math.min(17,(d.y1-d.y0)/2+4))
+  .attr('font-size',12).attr('font-weight',600).attr('fill',fg).attr('font-family','sans-serif')
+  .text(d=>`${LAB[d.data.t]} ${d3.format('.1f')(d.value)}`);
 function drawTM(){
   leaves.select('rect').attr('stroke',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?'#e8590c':'#fff')
     .attr('stroke-width',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?3:1);
@@ -262,17 +328,25 @@ const pcPaths=pg.selectAll('path.pc').data(D).join('path').attr('class','pc').at
   .attr('d',p=>d3.line()(dims.map(d=>[xs(d.k),d.y(p[d.k])]))).attr('stroke',p=>p.c)
   .on('mouseenter',(e,p)=>{st.hover=p.i;drawPC();}).on('mouseleave',()=>{st.hover=null;drawPC();})
   .on('click',(e,p)=>{st.sel=p.i;updateAll();});
-pg.selectAll('text.nm').data(D).join('text').attr('class','nm').attr('x',pw+8).attr('y',p=>dims[5].y(p.ast)+4)
+const LY={};let lastY=-99;
+[...D].sort((a,b)=>dims[5].y(a.ast)-dims[5].y(b.ast)).forEach(p=>{lastY=LY[p.i]=Math.max(dims[5].y(p.ast),lastY+14);});
+pg.selectAll('text.nm').data(D).join('text').attr('class','nm').attr('x',pw+8).attr('y',p=>LY[p.i]+4)
   .attr('font-size',12).attr('font-family','sans-serif').attr('fill',p=>p.c).text(p=>p.n.split(' ').pop());
 function drawPC(){const act=st.hover??st.sel;
   pcPaths.attr('stroke-width',p=>p.i===act?5:2).attr('opacity',p=>p.i===act?1:.35).filter(p=>p.i===act).raise();}
 
+function drawScore(){const p=D[st.sel],s=sh.filter(d=>d.i===p.i),m=s.filter(d=>d.made),
+  pts=d3.sum(m,d=>({'3':3,'2':2,'ft':1}[d.t]));
+  d3.select('#score').text(`${p.n.split(' ').pop()}: ${m.length}/${s.length} made · ${pts} pts`);}
+d3.select('#kpis').selectAll('div').data([[D[0].pts.toFixed(1),'points'],[D[0].ast.toFixed(1),'assists'],[D[0].reb.toFixed(1),'rebounds'],[D[0].a3.toFixed(1),'three-point attempts']])
+  .join('div').html(d=>`<b>${d[0]}</b>${d[1]}`);
+addEventListener('scroll',()=>{const h=document.documentElement;d3.select('#progress').style('width',100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)+'%');});
 /* ---------- master update ---------- */
 function updateAll(){
   pb.classed('on',d=>d.i===st.sel).style('border',d=>`2px solid ${d.c}`)
     .style('background',d=>d.i===st.sel?d.c:'#fff').style('color',d=>d.i!==st.sel?'#111':(d3.hsl(d.c).l>.5?'#111':'#fff'));
   mkHead.attr('fill',D[st.sel].c);mkBody.attr('fill',D[st.sel].c);
-  moveMk();drawShots();drawTM();drawBars();drawLine();drawPC();
+  moveMk();drawShots();drawScore();drawTM();drawBars();drawLine();drawPC();
 }
 updateAll();
 </script>
