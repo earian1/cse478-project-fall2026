@@ -8,33 +8,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
+@property --team{syntax:'<color>';inherits:true;initial-value:#4a5a85}
+@property --team2{syntax:'<color>';inherits:true;initial-value:#8a6ab0}
+@property --glow{syntax:'<color>';inherits:true;initial-value:rgba(60,80,130,.5)}
+@property --glow2{syntax:'<color>';inherits:true;initial-value:rgba(60,80,130,.3)}
+@property --soft1{syntax:'<color>';inherits:true;initial-value:rgba(60,80,130,.2)}
+@property --soft2{syntax:'<color>';inherits:true;initial-value:rgba(60,80,130,.2)}
+@property --deep{syntax:'<color>';inherits:true;initial-value:#0e1626}
+@property --ax{syntax:'<percentage>';inherits:true;initial-value:85%}
+@property --ay{syntax:'<percentage>';inherits:true;initial-value:15%}
+@property --bx{syntax:'<percentage>';inherits:true;initial-value:10%}
+@property --by{syntax:'<percentage>';inherits:true;initial-value:100%}
+:root{transition:--team .8s ease,--team2 .8s ease,--glow .8s ease,--glow2 .8s ease,--soft1 .8s ease,--soft2 .8s ease,--deep .8s ease,--ax .8s ease,--ay .8s ease,--bx .8s ease,--by .8s ease}
 :root{--ink:#14181f;--bg:#eceff4;--accent:#ff6a1a;--navy:#0e1626;--mute:#6b7280}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
 h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05;margin:0 0 8px}
 h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700}
 h2{font-size:2rem;font-weight:700}
 p{max-width:68ch}
 .wrap{max-width:1000px;margin:0 auto}
-.hero{background:radial-gradient(circle at 85% 15%,#2c3d68 0,transparent 45%),var(--navy);color:#fff;padding:72px 20px 56px}
+.hero{background:radial-gradient(circle at var(--ax) var(--ay),var(--glow) 0,transparent 55%),radial-gradient(circle at var(--bx) var(--by),var(--glow2) 0,transparent 50%),linear-gradient(160deg,var(--deep),#080d18);color:#fff;padding:72px 20px 56px}
 .hero .lede{font-size:1.15rem;color:#c9d2e3}
 .small2{margin:28px 0 8px;color:#9fb0d0;font-weight:500}
 #kpis{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 #kpis div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 18px;color:#c9d2e3;font-size:14px}
-#kpis b{display:block;font:700 2.4rem/1.1 'Barlow Condensed',sans-serif;color:#ffb27a}
-.cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+#kpis b{display:block;font:700 2.4rem/1.1 'Barlow Condensed',sans-serif;color:var(--team)}
+.cta{display:inline-block;background:linear-gradient(120deg,var(--team),var(--team2));color:#14181f;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none}
 .cta:hover{filter:brightness(1.1)}.cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .src{color:#8e9ab3;font-size:13px;margin-top:24px}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
-#bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dde2ea;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--team),var(--team2));z-index:30}
+#bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.7);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid #dde2ea;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
 .brand{font:700 1.2rem 'Barlow Condensed',sans-serif}
-section{max-width:1000px;margin:28px auto;padding:28px;background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(20,24,31,.08)}
+section{max-width:1000px;margin:28px auto;padding:28px;background:rgba(255,255,255,.8);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 10px 32px rgba(20,24,31,.09)}
 section[id]{scroll-margin-top:70px}
 #tip{position:fixed;pointer-events:none;background:#111;color:#fff;font:13px/1.4 'DM Sans',sans-serif;padding:8px 10px;border-radius:8px;opacity:0;z-index:99;transition:opacity .12s}
 .pulse{pointer-events:none;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{r:12;opacity:.9}100%{r:28;opacity:0}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+#toCourt{position:fixed;right:20px;bottom:20px;z-index:25;background:linear-gradient(120deg,var(--team),var(--team2));color:#14181f;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}
+#toCourt.show{opacity:1;visibility:visible;transform:none}
+#toCourt:hover{filter:brightness(1.1)}#toCourt:focus-visible{outline:3px solid #14181f;outline-offset:2px}
+#leadName{font-weight:700;display:inline-block;background:linear-gradient(90deg,var(--team),var(--team2));-webkit-background-clip:text;background-clip:text;color:transparent}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12px 12px,rgba(20,24,31,.07) 1.2px,transparent 1.6px) 0 0/26px 26px,radial-gradient(900px 700px at var(--bx) var(--ay),var(--soft1),transparent 65%),radial-gradient(800px 650px at var(--ax) var(--by),var(--soft2),transparent 65%)}
+button,.cta,#toCourt,#kpis div{transition:transform .18s ease,box-shadow .22s ease,background .25s ease,color .25s ease,border-color .25s ease,filter .2s ease,opacity .2s}
+button:hover,.cta:hover,#toCourt:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+button:active,.cta:active,#toCourt:active{transform:scale(.95);box-shadow:none}
+#kpis div:hover{transform:translateY(-3px);border-color:var(--team)}
+.lf rect{transition:filter .2s ease}.lf:hover rect{filter:brightness(1.15)}
+#court,#chart{transition:box-shadow .3s}#court:hover,#chart:hover{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+section.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+section.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}section.rv{opacity:1;transform:none}}
 #score{font:700 14px 'DM Sans',sans-serif;background:var(--navy);color:#fff;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .warn{background:#fff3c4;border:1px solid #d9b800;padding:8px 12px;font:14px sans-serif;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -55,7 +81,7 @@ figcaption{font:700 15px 'DM Sans',sans-serif}
 #court{grid-area:2/1}
 .arrow{grid-area:2/2;align-self:center;text-align:center;font:13px sans-serif;color:var(--mute)}
 .arrow svg{width:80px;margin:0 auto}
-.arrow path{stroke:var(--accent)}
+.arrow path{stroke:var(--team)}
 .flow figure:nth-of-type(2) figcaption{grid-area:1/3}
 #chart{grid-area:2/3}
 @media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{grid-area:3/1;padding:6px 0}.arrow svg{transform:rotate(90deg)}.flow figure:nth-of-type(2) figcaption{grid-area:4/1}#chart{grid-area:5/1}}
@@ -71,8 +97,8 @@ button.on{color:#fff;border-color:transparent}
 <div id="progress"></div>
 <header class="hero"><div class="wrap">
   <h1>Who is the most complete offensive engine in the league?</h1>
-  <p class="lede">Six of the league's top scorers, six different ways to score. Each leads at something, so the real question is who does the most things well at once. Test the case for Luka Dončić yourself: pick a player, take shots from anywhere on the court, and watch every chart react.</p>
-  <p class="small2">Luka Dončić, per game this season</p>
+  <p class="lede">Six of the league's top scorers, six different ways to score. Each leads at something, so the real question is who does the most things well at once. Test the case for <span id="leadName">Luka Dončić</span> yourself: pick a player, take shots from anywhere on the court, and watch every chart react.</p>
+  <p class="small2" id="kpiName"></p>
   <div id="kpis"></div>
   <a class="cta" href="#play">Start the experiment</a>
   <p class="src">Data: Basketball Reference 2026-27 per-game averages, pulled Nov 30, 2026 (early season, about 18-20 games each).</p>
@@ -139,12 +165,12 @@ button.on{color:#fff;border-color:transparent}
    a2/a3/aft = 2PA, 3PA, FTA per game; p2/p3/ft = 2P%, 3P%, FT% (fractions); reb, ast = per game */
 const DATA=[
  /* c = primary team color; t = current team */
- {n:"Luka Dončić",t:"LAL",c:"#552583",a2:12.3,p2:.572,a3:13.1,p3:.356,aft:9.6,ft:.866,reb:6.6,ast:7.6},
- {n:"Shai Gilgeous-Alexander",t:"OKC",c:"#007AC1",a2:17.4,p2:.521,a3:6.6,p3:.373,aft:7.9,ft:.815,reb:3.8,ast:4.8},
- {n:"Victor Wembanyama",t:"SAS",c:"#2e3238",a2:15.1,p2:.631,a3:6.5,p3:.315,aft:7.5,ft:.765,reb:12.6,ast:3.1},
- {n:"Giannis Antetokounmpo",t:"MIA",c:"#98002E",a2:16.2,p2:.646,a3:2.1,p3:.211,aft:9.5,ft:.661,reb:13.1,ast:5.2},
- {n:"Nikola Jokić",t:"DEN",c:"#E0A800",a2:13.7,p2:.587,a3:4.1,p3:.315,aft:4.7,ft:.894,reb:10.7,ast:9.0},
- {n:"Jayson Tatum",t:"BOS",c:"#007A33",a2:11.7,p2:.502,a3:8.3,p3:.327,aft:7.9,ft:.846,reb:6.9,ast:6.7}
+ {n:"Luka Dončić",t:"LAL",c:"#552583",c2:"#FDB927",a2:12.3,p2:.572,a3:13.1,p3:.356,aft:9.6,ft:.866,reb:6.6,ast:7.6},
+ {n:"Shai Gilgeous-Alexander",t:"OKC",c:"#007AC1",c2:"#EF3B24",a2:17.4,p2:.521,a3:6.6,p3:.373,aft:7.9,ft:.815,reb:3.8,ast:4.8},
+ {n:"Victor Wembanyama",t:"SAS",c:"#2e3238",c2:"#C4CED4",a2:15.1,p2:.631,a3:6.5,p3:.315,aft:7.5,ft:.765,reb:12.6,ast:3.1},
+ {n:"Giannis Antetokounmpo",t:"MIA",c:"#98002E",c2:"#F9A01B",a2:16.2,p2:.646,a3:2.1,p3:.211,aft:9.5,ft:.661,reb:13.1,ast:5.2},
+ {n:"Nikola Jokić",t:"DEN",c:"#E0A800",c2:"#8DD2FD",a2:13.7,p2:.587,a3:4.1,p3:.315,aft:4.7,ft:.894,reb:10.7,ast:9.0},
+ {n:"Jayson Tatum",t:"BOS",c:"#007A33",c2:"#BA9653",a2:11.7,p2:.502,a3:8.3,p3:.327,aft:7.9,ft:.846,reb:6.9,ast:6.7}
 ];
 /* To load a CSV instead: d3.csv("data/players.csv", d3.autoType).then(init) */
 
@@ -241,9 +267,9 @@ d3.select('#sall').on('click',()=>burst(10,true));
 d3.select('#reset').on('click',()=>{sh=[];st.tm=null;updateAll();});
 
 function drawShots(){
-  shotsG.selectAll('text').data(sh.filter(d=>!onlySel||d.i===st.sel)).join('text')
+  shotsG.selectAll('text').data(sh.filter(d=>!onlySel||d.i===st.sel)).join(en=>en.append('text').attr('font-size',0).call(e=>e.transition().duration(380).ease(d3.easeBackOut.overshoot(2.5)).attr('font-size',15)))
     .attr('x',d=>px(d.x)+d.jx).attr('y',d=>py(d.y)+d.jy+5).attr('text-anchor','middle')
-    .attr('font-size',15).attr('font-weight',700).attr('fill',d=>D[d.i].c).attr('stroke','#fff').attr('stroke-width',.5)
+    .attr('font-weight',700).attr('fill',d=>D[d.i].c).attr('stroke','#fff').attr('stroke-width',.5)
     .attr('paint-order','stroke').text(d=>d.made?'✓':'✗');
 }
 
@@ -274,7 +300,7 @@ leaves.filter(d=>d.x1-d.x0>40&&d.y1-d.y0>16).append('text').attr('x',d=>d.x0+6).
   .attr('font-size',12).attr('font-weight',600).attr('fill',fg).attr('font-family','sans-serif')
   .text(d=>`${LAB[d.data.t]} ${d3.format('.1f')(d.value)}`);
 function drawTM(){
-  leaves.select('rect').attr('stroke',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?'#e8590c':'#fff')
+  leaves.select('rect').transition().duration(200).attr('stroke',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?'#e8590c':'#fff')
     .attr('stroke-width',d=>st.tm&&st.tm.i===d.data.i&&st.tm.t===d.data.t?3:1);
   if(!st.tm){d3.select('#detail').text('Click a rectangle to compare season and simulated percentages.');return;}
   const {i,t}=st.tm,s=sh.filter(d=>d.i===i&&d.t===t),m=s.filter(d=>d.made).length;
@@ -282,17 +308,24 @@ function drawTM(){
 }
 
 /* ---------- 3. STACKED BARS ---------- */
+const bw=300,bsv=d3.select('#bars');
+bsv.append('text').attr('id','bn').attr('x',10).attr('y',16).attr('font-weight',700).attr('font-family','sans-serif').attr('font-size',14);
+const brow=bsv.selectAll('g.br').data(['3','2','ft']).join('g').attr('class','br').attr('transform',(t,k)=>`translate(0,${36+k*50})`);
+brow.append('text').attr('x',10).attr('y',20).attr('font-family','sans-serif').attr('font-size',13).text(t=>LAB[t]);
+brow.append('rect').attr('x',60).attr('width',bw).attr('height',28).attr('rx',6).attr('fill','#e3e6ec');
+brow.append('rect').attr('class','mk').attr('x',60).attr('width',0).attr('height',28).attr('rx',6);
+brow.append('line').attr('class','tk').attr('y1',-4).attr('y2',32).attr('stroke','#14181f').attr('stroke-width',2);
+brow.append('text').attr('class','ct').attr('x',370).attr('y',14).attr('font-family','sans-serif').attr('font-size',13);
+brow.append('text').attr('class','ss').attr('x',370).attr('y',30).attr('font-family','sans-serif').attr('font-size',11).attr('fill','#666');
 function drawBars(){
-  const b=d3.select('#bars').html(''),p=D[st.sel],w=300;
-  b.append('text').attr('x',10).attr('y',16).attr('font-weight',700).attr('font-family','sans-serif').attr('font-size',14).attr('fill',p.c).text(p.n);
-  ['3','2','ft'].forEach((t,k)=>{
-    const s=sh.filter(d=>d.i===p.i&&d.t===t),m=s.filter(d=>d.made).length,y=36+k*50;
-    b.append('text').attr('x',10).attr('y',y+20).attr('font-family','sans-serif').attr('font-size',13).text(LAB[t]);
-    b.append('rect').attr('x',60).attr('y',y).attr('width',w).attr('height',28).attr('fill','#cfcfcf');
-    b.append('rect').attr('x',60).attr('y',y).attr('width',s.length?w*m/s.length:0).attr('height',28).attr('fill',p.c);
-    b.append('line').attr('x1',60+w*p[KEY[t]]).attr('x2',60+w*p[KEY[t]]).attr('y1',y-4).attr('y2',y+32).attr('stroke','#000').attr('stroke-width',2);
-    b.append('text').attr('x',370).attr('y',y+14).attr('font-family','sans-serif').attr('font-size',13).text(`${m}/${s.length} made`);
-    b.append('text').attr('x',370).attr('y',y+30).attr('font-family','sans-serif').attr('font-size',11).attr('fill','#666').text(`season ${f0(p[KEY[t]])}`);
+  const p=D[st.sel];
+  bsv.select('#bn').text(p.n).transition().duration(450).attr('fill',p.c);
+  brow.each(function(t){
+    const s=sh.filter(d=>d.i===p.i&&d.t===t),m=s.filter(d=>d.made).length,r=d3.select(this),tx=60+bw*p[KEY[t]];
+    r.select('.mk').transition().duration(500).ease(d3.easeCubicOut).attr('width',s.length?bw*m/s.length:0).attr('fill',p.c);
+    r.select('.tk').transition().duration(500).attr('x1',tx).attr('x2',tx);
+    r.select('.ct').text(`${m}/${s.length} made`);
+    r.select('.ss').text(`season ${f0(p[KEY[t]])}`);
   });
 }
 
@@ -333,20 +366,45 @@ const LY={};let lastY=-99;
 pg.selectAll('text.nm').data(D).join('text').attr('class','nm').attr('x',pw+8).attr('y',p=>LY[p.i]+4)
   .attr('font-size',12).attr('font-family','sans-serif').attr('fill',p=>p.c).text(p=>p.n.split(' ').pop());
 function drawPC(){const act=st.hover??st.sel;
-  pcPaths.attr('stroke-width',p=>p.i===act?5:2).attr('opacity',p=>p.i===act?1:.35).filter(p=>p.i===act).raise();}
+  pcPaths.transition().duration(200).attr('stroke-width',p=>p.i===act?5:2).attr('opacity',p=>p.i===act?1:.35);pcPaths.filter(p=>p.i===act).raise();}
 
 function drawScore(){const p=D[st.sel],s=sh.filter(d=>d.i===p.i),m=s.filter(d=>d.made),
   pts=d3.sum(m,d=>({'3':3,'2':2,'ft':1}[d.t]));
   d3.select('#score').text(`${p.n.split(' ').pop()}: ${m.length}/${s.length} made · ${pts} pts`);}
-d3.select('#kpis').selectAll('div').data([[D[0].pts.toFixed(1),'points'],[D[0].ast.toFixed(1),'assists'],[D[0].reb.toFixed(1),'rebounds'],[D[0].a3.toFixed(1),'three-point attempts']])
-  .join('div').html(d=>`<b>${d[0]}</b>${d[1]}`);
+function drawKPI(){const p=D[st.sel];
+  d3.select('#kpiName').text(`${p.n}, per game this season`);
+  const k=d3.select('#kpis').selectAll('div').data([[p.pts,'points'],[p.ast,'assists'],[p.reb,'rebounds'],[p.a3,'three-point attempts']])
+    .join(en=>{const d=en.append('div');d.append('b').text('0.0');d.append('span');return d;});
+  k.select('span').text(d=>d[1]);
+  k.select('b').transition().duration(450).tween('text',function(d){
+    const i=d3.interpolateNumber(+this.textContent||0,d[0]);return u=>{this.textContent=i(u).toFixed(1);};});
+}
+const toCourt=d3.select('body').append('a').attr('id','toCourt').attr('href','#play').attr('aria-label','Back to the court simulation').html('↑ Back to the court');
+addEventListener('scroll',()=>{const r=document.getElementById('play').getBoundingClientRect();toCourt.classed('show',r.bottom<0);});
 addEventListener('scroll',()=>{const h=document.documentElement;d3.select('#progress').style('width',100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)+'%');});
+function lift(c){const l=d3.lab(c);return d3.lab(Math.max(l.l,64),l.a,l.b).rgb().formatHex();}
+function drawTheme(){
+  const p=D[st.sel],c1=lift(p.c),c2=lift(p.c2),k1=d3.rgb(c1),k2=d3.rgb(c2),pos=POS[st.sel],r=document.documentElement.style;
+  const rgba=(k,a)=>`rgba(${k.r},${k.g},${k.b},${a})`;
+  r.setProperty('--team',c1);r.setProperty('--team2',c2);
+  r.setProperty('--glow',rgba(k1,.6));r.setProperty('--glow2',rgba(k2,.45));
+  r.setProperty('--soft1',rgba(k1,.26));r.setProperty('--soft2',rgba(k2,.28));
+  r.setProperty('--deep',d3.interpolateRgb(c1,'#070b14')(.87));
+  ['ax','ay','bx','by'].forEach((n,i)=>r.setProperty('--'+n,pos[i]+'%'));
+  const sp=d3.select('#leadName');
+  if(sp.text()!==p.n)sp.interrupt().transition().duration(160).style('opacity',0).style('transform','translateY(-6px)')
+    .on('end',function(){d3.select(this).text(p.n).style('transform','translateY(6px)');})
+    .transition().duration(260).style('opacity',1).style('transform','none');
+}
+const POS=[[85,15,8,100],[12,18,90,85],[50,0,100,60],[92,65,0,15],[18,95,85,10],[70,100,5,35]];  // gradient layout per player
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
+document.querySelectorAll('section').forEach(el=>{el.classList.add('rv');io.observe(el);});
 /* ---------- master update ---------- */
 function updateAll(){
-  pb.classed('on',d=>d.i===st.sel).style('border',d=>`2px solid ${d.c}`)
-    .style('background',d=>d.i===st.sel?d.c:'#fff').style('color',d=>d.i!==st.sel?'#111':(d3.hsl(d.c).l>.5?'#111':'#fff'));
+  pb.classed('on',d=>d.i===st.sel).style('border',d=>`2px solid ${d.c}`).style('box-shadow',d=>d.i===st.sel?`0 0 0 3px ${d.c2}`:null)
+    .style('background',d=>d.i===st.sel?d.c:'#fff').style('color',d=>d.i!==st.sel?'#111':(d3.lab(d.c).l>60?'#111':'#fff'));
   mkHead.attr('fill',D[st.sel].c);mkBody.attr('fill',D[st.sel].c);
-  moveMk();drawShots();drawScore();drawTM();drawBars();drawLine();drawPC();
+  moveMk();drawShots();drawTheme();drawScore();drawKPI();drawTM();drawBars();drawLine();drawPC();
 }
 updateAll();
 </script>
