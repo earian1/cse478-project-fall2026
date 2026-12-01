@@ -61,6 +61,9 @@ button:active,.cta:active,#toCourt:active{transform:scale(.95);box-shadow:none}
 section.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
 section.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}section.rv{opacity:1;transform:none}}
+footer{min-height:70vh;padding:64px 20px 40px;text-align:center}
+footer p{margin:0 auto 20px}
+footer .small{margin-top:28px}
 #score{font:700 14px 'DM Sans',sans-serif;background:var(--navy);color:#fff;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .warn{background:#fff3c4;border:1px solid #d9b800;padding:8px 12px;font:14px sans-serif;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -72,7 +75,16 @@ svg{display:block;max-width:100%;height:auto}
 #players button{margin:0;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;transition:background .15s}
 .controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;margin-top:18px;background:#f3f5f9;border-radius:14px;padding:12px 16px}
 .controls #readout{margin:0;min-height:0;flex:1 1 260px;text-align:left}
-.controls button{margin:3px 3px}
+.controls button{margin:3px;padding:7px 16px;border:2px solid var(--team);border-radius:999px;background:#fff;color:var(--ink);font:600 13px 'DM Sans',sans-serif}
+.controls button:hover{background:var(--team)}
+.controls button.primary{background:linear-gradient(120deg,var(--team),var(--team2));border-color:transparent}
+.controls button.ghost{border-color:#c5cbd6;color:#4b5563}
+.controls button.ghost:hover{background:#e8ebf1}
+.flow.swapped figure:nth-of-type(1) figcaption{grid-area:1/3}
+.flow.swapped #court{grid-area:2/3}
+.flow.swapped figure:nth-of-type(2) figcaption{grid-area:1/1}
+.flow.swapped #chart{grid-area:2/1}
+.flow.swapped .arrow svg{transform:rotate(180deg)}
 #court,#chart{width:100%;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .flow{display:grid;grid-template-columns:1fr 90px 1fr;grid-template-rows:auto auto;gap:8px 10px}
 .flow figure{display:contents}
@@ -84,7 +96,11 @@ figcaption{font:700 15px 'DM Sans',sans-serif}
 .arrow path{stroke:var(--team)}
 .flow figure:nth-of-type(2) figcaption{grid-area:1/3}
 #chart{grid-area:2/3}
-@media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{grid-area:3/1;padding:6px 0}.arrow svg{transform:rotate(90deg)}.flow figure:nth-of-type(2) figcaption{grid-area:4/1}#chart{grid-area:5/1}}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{grid-area:3/1;padding:6px 0}.arrow svg{transform:rotate(90deg)}.flow figure:nth-of-type(2) figcaption{grid-area:4/1}#chart{grid-area:5/1}
+.flow.swapped figure:nth-of-type(2) figcaption{grid-area:1/1}.flow.swapped #chart{grid-area:2/1}
+.flow.swapped figure:nth-of-type(1) figcaption{grid-area:4/1}.flow.swapped #court{grid-area:5/1}
+.flow.swapped .arrow svg{transform:rotate(-90deg)}
+.controls{position:sticky;bottom:10px;z-index:15;box-shadow:0 8px 24px rgba(20,24,31,.18);background:rgba(243,245,249,.96)}}
 .panel{flex:1 1 360px;font:14px sans-serif}
 button{font:14px sans-serif;padding:6px 12px;margin:3px;border:1px solid #444;background:#fff;cursor:pointer;border-radius:3px}
 button:hover{background:#eee} button:focus-visible{outline:3px solid #2a6df4}
@@ -102,7 +118,6 @@ button.on{color:#fff;border-color:transparent}
   <div id="kpis"></div>
   <a class="cta" href="#play">Start the experiment</a>
   <p class="src">Data: Basketball Reference 2026-27 per-game averages, pulled Nov 30, 2026 (early season, about 18-20 games each).</p>
-  <p class="small">Group Members: Austin Franco, Efaz Arian, Naqib Zuhayr</p>
 </div></header>
 <nav id="bar" aria-label="Choose a player"><b class="brand">Shooter</b><div id="players"></div></nav>
 
@@ -127,8 +142,9 @@ button.on{color:#fff;border-color:transparent}
     <div id="readout"></div>
     <div id="score"></div>
     <div>
-      <button id="s1">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
-      <button id="sall">Everyone shoots ×10</button><button id="reset">Reset</button>
+      <button id="s1" class="primary">Shoot ×1</button><button id="s10">Shoot ×10</button><button id="s100">Shoot ×100</button>
+      <button id="sall">Everyone shoots ×10</button><button id="reset" class="ghost">Reset</button>
+      <button id="swap" class="ghost">⇄ Swap court and chart</button>
     </div>
     <label class="small"><input type="checkbox" id="only"> Only show the selected player on the chart</label>
   </div>
@@ -161,21 +177,41 @@ button.on{color:#fff;border-color:transparent}
   <p class="small">Source: Basketball Reference, 2026-27 per-game stats (https://www.basketball-reference.com/leagues/NBA_2027_per_game.html). Simulation uses season averages, not shot-by-shot probabilities.</p>
 </section>
 
+<footer><div class="wrap">
+  <h2>Run it again</h2>
+  <p>Switch shooters in the bar at the top, move the shooter somewhere new, and watch the same charts tell a different story.</p>
+  <a class="cta" href="#play">Back to the court</a>
+  <p class="small">Built with D3.js. Data: Basketball Reference, 2026-27 per-game averages (Nov 30, 2026).</p>
+</div></footer>
 <script>
+/* ======================= TEAM COLORS: edit here =======================
+   One line per team:  CODE:["primary","secondary"]  (hex colors).
+   Primary   = the player's color in every chart (court marks, bars, lines, buttons).
+   Secondary = second color in the header, page background, buttons and ring.
+   Very dark colors are lightened automatically in the header so they stay visible.
+   A player's team code is the `t` field in DATA below (change `t` if a player is traded). */
+const TEAM_COLORS={
+  LAL:["#532684","#fdc42f"],  // Lakers: purple, gold
+  OKC:["#007AC1","#ef5233"],  // Thunder: blue, orange
+  SAS:["#2d2a25","#c4cdd4"],  // Spurs: black, silver
+  MIA:["#8a2231","#f8a11c"],  // Heat: red, yellow
+  DEN:["#fec627","#0d2241"],  // Nuggets: gold, sky blue
+  BOS:["#008349","#c1954d"]   // Celtics: green, gold
+};
 /* ---------- DATA: Basketball Reference 2026-27 per-game, as of Nov 30, 2026 ----------
    a2/a3/aft = 2PA, 3PA, FTA per game; p2/p3/ft = 2P%, 3P%, FT% (fractions); reb, ast = per game */
 const DATA=[
- /* c = primary team color; t = current team */
- {n:"Luka Dončić",t:"LAL",c:"#552583",c2:"#FDB927",a2:12.3,p2:.572,a3:13.1,p3:.356,aft:9.6,ft:.866,reb:6.6,ast:7.6},
- {n:"Shai Gilgeous-Alexander",t:"OKC",c:"#007AC1",c2:"#EF3B24",a2:17.4,p2:.521,a3:6.6,p3:.373,aft:7.9,ft:.815,reb:3.8,ast:4.8},
- {n:"Victor Wembanyama",t:"SAS",c:"#2e3238",c2:"#C4CED4",a2:15.1,p2:.631,a3:6.5,p3:.315,aft:7.5,ft:.765,reb:12.6,ast:3.1},
- {n:"Giannis Antetokounmpo",t:"MIA",c:"#98002E",c2:"#F9A01B",a2:16.2,p2:.646,a3:2.1,p3:.211,aft:9.5,ft:.661,reb:13.1,ast:5.2},
- {n:"Nikola Jokić",t:"DEN",c:"#E0A800",c2:"#8DD2FD",a2:13.7,p2:.587,a3:4.1,p3:.315,aft:4.7,ft:.894,reb:10.7,ast:9.0},
- {n:"Jayson Tatum",t:"BOS",c:"#007A33",c2:"#BA9653",a2:11.7,p2:.502,a3:8.3,p3:.327,aft:7.9,ft:.846,reb:6.9,ast:6.7}
+ /* t = current team code (colors come from TEAM_COLORS above) */
+ {n:"Luka Dončić",t:"LAL",a2:12.3,p2:.572,a3:13.1,p3:.356,aft:9.6,ft:.866,reb:6.6,ast:7.6},
+ {n:"Shai Gilgeous-Alexander",t:"OKC",a2:17.4,p2:.521,a3:6.6,p3:.373,aft:7.9,ft:.815,reb:3.8,ast:4.8},
+ {n:"Victor Wembanyama",t:"SAS",a2:15.1,p2:.631,a3:6.5,p3:.315,aft:7.5,ft:.765,reb:12.6,ast:3.1},
+ {n:"Giannis Antetokounmpo",t:"MIA",a2:16.2,p2:.646,a3:2.1,p3:.211,aft:9.5,ft:.661,reb:13.1,ast:5.2},
+ {n:"Nikola Jokić",t:"DEN",a2:13.7,p2:.587,a3:4.1,p3:.315,aft:4.7,ft:.894,reb:10.7,ast:9.0},
+ {n:"Jayson Tatum",t:"BOS",a2:11.7,p2:.502,a3:8.3,p3:.327,aft:7.9,ft:.846,reb:6.9,ast:6.7}
 ];
 /* To load a CSV instead: d3.csv("data/players.csv", d3.autoType).then(init) */
 
-const D=DATA.map((p,i)=>({...p,i,pts3:p.a3*p.p3*3,pts2:p.a2*p.p2*2,ptsF:p.aft*p.ft}));
+const D=DATA.map((p,i)=>({...p,c:(TEAM_COLORS[p.t]||['#888','#ccc'])[0],c2:(TEAM_COLORS[p.t]||['#888','#ccc'])[1],i,pts3:p.a3*p.p3*3,pts2:p.a2*p.p2*2,ptsF:p.aft*p.ft}));
 D.forEach(p=>p.pts=p.pts2+p.pts3+p.ptsF);
 const KEY={'2':'p2','3':'p3','ft':'ft'}, LAB={'3':'3PT','2':'2PT','ft':'FT'}, PTSK={'3':'pts3','2':'pts2','ft':'ptsF'};
 const f0=d3.format('.0%'), f1=d3.format('.1%');
@@ -261,6 +297,8 @@ function rimOut(ball){
     .transition().duration(250).style('opacity',0).remove();
 }
 const burst=(n,all)=>{(all?D.map(d=>d.i):[st.sel]).forEach(i=>d3.range(n).forEach(()=>shoot(i,false)));updateAll();};
+d3.select('#swap').on('click',()=>{const f=d3.select('.flow');
+  f.interrupt().transition().duration(150).style('opacity',0).on('end',()=>f.classed('swapped',!f.classed('swapped'))).transition().duration(250).style('opacity',1);});
 d3.select('#s1').on('click',()=>shoot(st.sel,true));
 d3.select('#s10').on('click',()=>burst(10));
 d3.select('#s100').on('click',()=>burst(100));
